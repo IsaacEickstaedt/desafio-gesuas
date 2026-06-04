@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pesquisa de Cidadãos{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h3 class="mb-0">Resultado da Pesquisa</h3>
+        </div>
+
+        <div class="card-body">
+
+            <a href="{{ path('app_citizen') }}"
+               class="btn btn-secondary mb-3">
+                Voltar
+            </a>
+
+            {% if citizens is empty %}
+
+                <div class="alert alert-warning">
+                    Cidadão não encontrado.
+                </div>
+
+            {% else %}
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for citizen in citizens %}
+
+                        <tr>
+                            <td>{{ citizen.name }}</td>
+                            <td>{{ citizen.formattedCpf }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
