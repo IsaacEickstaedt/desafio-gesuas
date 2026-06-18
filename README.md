@@ -1,4 +1,4 @@
-# Desafio Técnico GESUAS
+# Projeto Simples Symfony
 
 Aplicação desenvolvida utilizando PHP, Symfony e Doctrine ORM para cadastro e consulta de cidadãos brasileiros.
 
